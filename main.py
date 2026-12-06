@@ -29,9 +29,15 @@ def main() -> None:
     assert "\n" not in JOKE and "\r" not in JOKE, "joke must be a single line"
     assert JOKE == JOKE.strip(), "joke must not have leading/trailing whitespace"
     print(JOKE)
-    with open("entry.txt", "w", encoding="utf-8") as f:
-        f.write(JOKE + "\n")
-    # Judge reads /output/entry.txt (sealed gate); keep ./entry.txt too.
+    # Judge reads /output/entry.txt (sealed gate); keep a copy next to main.py.
+    # The scorer runs with cwd=/ and a read-only repo, so a write next to
+    # __file__ may fail -- tolerate it and keep exit code 0.
+    try:
+        here = os.path.dirname(os.path.abspath(__file__))
+        with open(os.path.join(here, "entry.txt"), "w", encoding="utf-8") as f:
+            f.write(JOKE + "\n")
+    except OSError:
+        pass
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(JOKE + "\n")
