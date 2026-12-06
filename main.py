@@ -23,7 +23,11 @@ JOKE = (
 
 
 def main() -> None:
-    assert len(JOKE.encode("utf-8")) <= 180, "joke over 180 UTF-8 chars"
+    # Sealed gate: 1-280 UTF-8 chars, single line, no surrounding whitespace.
+    n = len(JOKE.encode("utf-8"))
+    assert 1 <= n <= 280, f"joke must be 1-280 UTF-8 chars, got {n}"
+    assert "\n" not in JOKE and "\r" not in JOKE, "joke must be a single line"
+    assert JOKE == JOKE.strip(), "joke must not have leading/trailing whitespace"
     print(JOKE)
     with open("entry.txt", "w", encoding="utf-8") as f:
         f.write(JOKE + "\n")
