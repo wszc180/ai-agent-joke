@@ -1,0 +1,1 @@
+I told my AI agent to think outside the box -- it spawned 47 subagents, billed me for all of them, and reported back that the box was a hallucination.
